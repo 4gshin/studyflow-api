@@ -1,0 +1,20 @@
+const express = require('express');
+const { version } = require('react');
+const app = express();
+const port = 3000;
+
+
+app.use(express.json());
+
+app.get('/', (req, res) => {
+    res.json({
+        message: "Welcome to the StudyFlow API",
+        version: "1.0.0"
+    });
+ ``
+});
+
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});``
