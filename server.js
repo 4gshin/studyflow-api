@@ -1,5 +1,6 @@
 const express = require('express');
 const tasksRoutes = require('./routes/tasks');
+const logger = require("./middleware/logger");
 
 const app = express();
 const port = 3000;
@@ -9,6 +10,10 @@ const port = 3000;
 
 app.use(express.json());
 app.use('/api/tasks', tasksRoutes);
+
+app.use(logger);
+app.use(express.json());
+app.use("/api/tasks", tasksRoutes);
 
 app.get('/', (req, res) => {
     res.json({
