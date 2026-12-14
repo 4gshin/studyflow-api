@@ -1,4 +1,8 @@
 const express = require('express');
+const fs = require("fs");
+const path = require("path");
+
+const filePath = path.join(__dirname, "../data/tasks.json");
 
 const router = express.Router();
 
@@ -18,6 +22,22 @@ router.get("/:id", (req, res) => {
     }
 
     res.status(200).json(task);
+});
+
+router.post("/", (req, res) => {
+    const newTask = {
+        ...req.body,
+        id: Date.now().toString()
+    };
+
+    tasks.push(newTask);
+
+    fs.writeFileSync(
+        filePath,
+        JSON.stringify(tasks, null, 2)
+    );
+
+    res.status(201).json(newTask);
 });
 
 module.exports = router;
