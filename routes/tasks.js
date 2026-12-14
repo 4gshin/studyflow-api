@@ -39,5 +39,27 @@ router.post("/", (req, res) => {
 
     res.status(201).json(newTask);
 });
+router.put("/:id", (req, res) => {
+    const id = req.params.id;
+    const index = tasks.findIndex(task => task.id === id);
 
+    if (index === -1) {
+        return res.status(404).json({
+            message: "Task not found"
+        });
+    }
+
+    tasks[index] = {
+        ...tasks[index],
+        ...req.body,
+        id: id
+    };
+
+    fs.writeFileSync(
+        filePath,
+        JSON.stringify(tasks, null, 2)
+    );
+
+    res.status(200).json(tasks[index]);
+});
 module.exports = router;
