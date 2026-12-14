@@ -62,4 +62,25 @@ router.put("/:id", (req, res) => {
 
     res.status(200).json(tasks[index]);
 });
+router.delete("/:id", (req, res) => {
+    const id = req.params.id;
+    const index = tasks.findIndex(task => task.id === id);
+
+    if (index === -1) {
+        return res.status(404).json({
+            message: "Task not found"
+        });
+    }
+
+    tasks.splice(index, 1);
+
+    fs.writeFileSync(
+        filePath,
+        JSON.stringify(tasks, null, 2)
+    );
+
+    res.status(200).json({
+        message: "Task deleted successfully"
+    });
+});
 module.exports = router;
