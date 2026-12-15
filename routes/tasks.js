@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require("fs");
 const path = require("path");
+const validateTask = require("../middleware/validateTask");
 
 const filePath = path.join(__dirname, "../data/tasks.json");
 
@@ -24,7 +25,7 @@ router.get("/:id", (req, res) => {
     res.status(200).json(task);
 });
 
-router.post("/", (req, res) => {
+router.post("/", validateTask, (req, res) => {
     const newTask = {
         ...req.body,
         id: Date.now().toString()
@@ -39,7 +40,7 @@ router.post("/", (req, res) => {
 
     res.status(201).json(newTask);
 });
-router.put("/:id", (req, res) => {
+router.put("/:id", validateTask, (req, res) => {
     const id = req.params.id;
     const index = tasks.findIndex(task => task.id === id);
 

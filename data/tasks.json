@@ -5,8 +5,8 @@
     "description": "Solve 10 Laplace questions",
     "course": "MATH 202",
     "assignee": "Agshin",
-    "priority": "High",
-    "status": "Completed",
+    "priority": "Very High",
+    "status": "Finished",
     "due_date": "2026-12-25"
   },
   {
@@ -24,5 +24,11 @@
   },
   {
     "id": "1797263120198"
+  },
+  {
+    "id": "1797353827678"
+  },
+  {
+    "id": "1797353830213"
   }
 ]
