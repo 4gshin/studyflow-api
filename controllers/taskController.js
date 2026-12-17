@@ -28,7 +28,28 @@ const getTasks = (req, res) => {
             task.title?.toLowerCase().includes(search.toLowerCase())
         );
     }
+if (req.query.page !== undefined || req.query.limit !== undefined) {
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 10);
 
+    if (!Number.isInteger(page) || !Number.isInteger(limit)
+        || page < 1 || limit < 1) {
+        return res.status(400).json({
+            message: "Page and limit must be positive integers"
+        });
+    }
+
+    const start = (page - 1) * limit;
+    const end = start + limit;
+
+    return res.status(200).json({
+        page: page,
+        limit: limit,
+        totalTasks: tasks.length,
+        totalPages: Math.ceil(tasks.length / limit),
+        tasks: tasks.slice(start, end)
+    });
+}
     res.status(200).json(tasks);
 };
 

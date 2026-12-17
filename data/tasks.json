@@ -1,15 +1,5 @@
 [
   {
-    "id": "1",
-    "title": "Laplace Transform Question",
-    "description": "Solve 10 Laplace questions",
-    "course": "MATH 202",
-    "assignee": "Agshin",
-    "priority": "Very High",
-    "status": "In Progress",
-    "due_date": "2026-12-25"
-  },
-  {
     "id": "2",
     "title": "Physics Assignment",
     "description": "Complete the physics assignment on Newton's Laws",
@@ -20,18 +10,6 @@
     "due_date": "2026-12-20"
   },
   {
-    "id": "1797263057904"
-  },
-  {
-    "id": "1797263120198"
-  },
-  {
-    "id": "1797353827678"
-  },
-  {
-    "id": "1797353830213"
-  },
-  {
     "title": "Data Structures Practice",
     "description": "Practice binary trees",
     "course": "CENG 205",
@@ -40,5 +18,15 @@
     "status": "Pending",
     "due_date": "2026-12-22",
     "id": "1797354412554"
+  },
+  {
+    "title": "Laplace Transform Question",
+    "description": "Solve 10 Laplace questions",
+    "course": "MATH 202",
+    "assignee": "Agshin",
+    "priority": "High",
+    "status": "In Progress",
+    "due_date": "2026-12-25",
+    "id": "1797495751070"
   }
 ]
