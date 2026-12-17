@@ -1,7 +1,35 @@
 const { readTasks, saveTasks } = require("../utils/fileHandler");
 
 const getTasks = (req, res) => {
-    res.status(200).json(readTasks());
+    let tasks = readTasks();
+
+    const { status, priority, course, search } = req.query;
+
+    if (status) {
+        tasks = tasks.filter(task =>
+            task.status?.toLowerCase() === status.toLowerCase()
+        );
+    }
+
+    if (priority) {
+        tasks = tasks.filter(task =>
+            task.priority?.toLowerCase() === priority.toLowerCase()
+        );
+    }
+
+    if (course) {
+        tasks = tasks.filter(task =>
+            task.course?.toLowerCase() === course.toLowerCase()
+        );
+    }
+
+    if (search) {
+        tasks = tasks.filter(task =>
+            task.title?.toLowerCase().includes(search.toLowerCase())
+        );
+    }
+
+    res.status(200).json(tasks);
 };
 
 const getTaskById = (req, res) => {
